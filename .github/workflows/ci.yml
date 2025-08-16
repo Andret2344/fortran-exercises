@@ -1,0 +1,98 @@
+name: Compile Fortran Programs
+
+on:
+  push:
+    branches:
+      - '**'
+  pull_request:
+
+jobs:
+  trapezes:
+    name: Build trapezes
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install Fortran compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gfortran
+      - name: Configure
+        run: cmake -S projects/trapezes -B build/trapezes -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build/trapezes --config Release --parallel
+
+  bisection:
+    name: Build bisection
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install Fortran compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gfortran
+      - name: Configure
+        run: cmake -S projects/bisection -B build/bisection -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build/bisection --config Release --parallel
+
+  newton:
+    name: Build newton
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install Fortran compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gfortran
+      - name: Configure
+        run: cmake -S projects/newton -B build/newton -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build/newton --config Release --parallel
+
+  euler:
+    name: Build euler
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install Fortran compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gfortran
+      - name: Configure
+        run: cmake -S projects/euler -B build/euler -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build/euler --config Release --parallel
+
+  pascal-triangle:
+    name: Build pascal-triangle
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install Fortran compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gfortran
+      - name: Configure
+        run: cmake -S projects/pascal-triangle -B build/pascal-triangle -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build/pascal-triangle --config Release --parallel
+
+  matrix-multiplication:
+    name: Build matrix-multiplication
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install Fortran compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gfortran
+      - name: Configure
+        run: cmake -S projects/matrix-multiplication -B build/matrix -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build/matrix --config Release --parallel
